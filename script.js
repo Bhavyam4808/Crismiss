@@ -10,7 +10,8 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("gifts");
-
+ 
+ 
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
@@ -28,12 +29,14 @@ const readGift = document.getElementById("readGift");
 const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
-
+ 
+ 
 let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
 let placing = false;
-
+ 
+ 
 function showGift(gift) {
     const image = document.createElement("img");
     image.src = gift.picture;
@@ -53,11 +56,13 @@ function showGift(gift) {
     giftCount = giftCount + 1;
     count.textContent = "gifts: " + giftCount;
 }
-
+ 
+ 
 notebook.on("child_added", function (snapshot) {
     showGift(snapshot.val());
 });
-
+ 
+ 
 hangButton.addEventListener("click", function () {
     placing = true;
     tree.classList.add("placing");
@@ -75,7 +80,8 @@ function stopPlacing() {
 }
  
 cancelButton.addEventListener("click", stopPlacing);
-
+ 
+ 
 tree.addEventListener("click", function (event) {
     if (!placing) return;
  
@@ -86,7 +92,8 @@ tree.addEventListener("click", function (event) {
     stopPlacing();
     writeBox.showModal();
 });
-
+ 
+ 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     const picture = form.querySelector("input[name='gift']:checked").value;
@@ -97,19 +104,13 @@ form.addEventListener("submit", function (event) {
         picture: picture,
         x: tapX,
         y: tapY
-    })
-    .then(() => {
-        console.log("Gift saved successfully!");
-    })
-    .catch((error) => {
-        console.error("Firebase error:", error);
-        alert(error.message);
     });
  
     messageInput.value = "";
     writeBox.close();
 });
-
+ 
+ 
 formCancel.addEventListener("click", function () {
     writeBox.close();
 });
