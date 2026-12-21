@@ -1,9 +1,11 @@
 const firebaseConfig = {
-    apiKey: "AIzaSy...",
-    authDomain: "my-tree.firebaseapp.com",
-    databaseURL: "https://my-tree-default-rtdb.firebaseio.com",
-    projectId: "my-tree",
-    appId: "1:123456789:web:abcdef"
+  apiKey: "AIzaSyBFh0tVF0tFRGuLDf5nE1_zsq8OiOcnQFw",
+  authDomain: "crissmiss-3a2be.firebaseapp.com",
+  databaseURL: "https://crissmiss-3a2be-default-rtdb.firebaseio.com",
+  projectId: "crissmiss-3a2be",
+  storageBucket: "crissmiss-3a2be.firebasestorage.app",
+  messagingSenderId: "859389026404",
+  appId: "1:859389026404:web:c37c2aad8759199b0d3f71"
 };
 
 firebase.initializeApp(firebaseConfig);
