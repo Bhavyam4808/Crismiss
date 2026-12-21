@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -7,26 +8,28 @@ body {
     color: white;
     text-align: center;
     font-family: cursive;
-    font-size: min(18px);
+    font-size: 18px;
     padding: 16px;
     min-height: 100vh;
+    margin: 0;
 }
 
 #tree {
     position: relative;
     width: fit-content;
-    margin: 16px auto;
+    max-width: 100%;
+    margin: 24px auto;
 }
 
 #treeImage {
     display: block;
-    width: 300px;
-    max-width: 80vw;
+    width: min(400px, 85vw);
     height: auto;
 }
 
 #tree.placing {
     outline: 3px dashed gold;
+    outline-offset: 5px;
 }
 
 .outline {
@@ -36,14 +39,230 @@ body {
 
 .gift {
     position: absolute;
-    width: 10%;
+    width: 12%;
+    height: auto;
     transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.2s ease;
 }
- 
+
 .gift:hover {
     transform: translate(-50%, -50%) scale(1.2);
 }
- 
+
 #tree.placing .gift {
     pointer-events: none;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 10px 14px;
+    }
+}
+
+
+/* POPUP DESIGN */
+
+dialog {
+    background: #1b263b;
+    color: white;
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    border-radius: 24px;
+    padding: 28px;
+    width: min(520px, calc(100vw - 28px));
+    max-width: 520px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+/* POPUP CONTENT */
+
+#form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#form h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    color: #ffd166;
+}
+
+#form p {
+    margin: 5px 0;
+}
+
+/* GIFT PICKER */
+
+#picker {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 10px 0 18px;
+}
+
+#picker label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #263650;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#picker label:hover {
+    transform: translateY(-4px);
+    background: #344967;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#picker img {
+    width: 100%;
+    max-width: 80px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    padding: 3px;
+}
+
+#picker label:has(input:checked) {
+    border-color: #ffd166;
+    background: #354963;
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.2);
+}
+
+/* INPUT FIELDS */
+
+#form > input,
+#form > textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #526580;
+    border-radius: 12px;
+    background: #0d1b2e;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+#form > input:focus,
+#form > textarea:focus {
+    border-color: #ffd166;
+}
+
+#form textarea {
+    resize: vertical;
+}
+
+#form input::placeholder,
+#form textarea::placeholder {
+    color: #8997aa;
+}
+
+/* NOTE */
+
+.note {
+    color: #aab6c8;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+dialog button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #ffd166;
+    color: #1b263b;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+dialog button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+dialog button.outline {
+    background: transparent;
+    color: white;
+    border: 1px solid #526580;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    dialog {
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    #form h2 {
+        font-size: 25px;
+    }
+
+    #picker {
+        gap: 6px;
+    }
+
+    #picker label {
+        padding: 3px;
+        border-radius: 12px;
+    }
+
+    #picker img {
+        max-width: 65px;
+    }
+}
+
+#readBox {
+    text-align: center;
+    width: min(380px, calc(100vw - 28px));
+}
+
+#readGift {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    background: #263650;
+    border-radius: 20px;
+    padding: 12px;
+}
+
+#readMessage {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+#readName {
+    color: #ffd166;
+    margin-bottom: 20px;
 }
