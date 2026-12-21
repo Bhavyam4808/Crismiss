@@ -95,6 +95,13 @@ form.addEventListener("submit", function (event) {
         picture: picture,
         x: tapX,
         y: tapY
+    })
+    .then(() => {
+        console.log("Gift saved successfully!");
+    })
+    .catch((error) => {
+        console.error("Firebase error:", error);
+        alert(error.message);
     });
  
     messageInput.value = "";
